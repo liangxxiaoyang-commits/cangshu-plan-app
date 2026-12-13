@@ -6,15 +6,11 @@
 
 ## 下载和一键打包
 
-[下载已校验的预览版 APK](https://github.com/liangxxiaoyang-commits/cangshu-plan-app/actions/runs/49092540128/artifacts/16666799247) · [查看构建记录](https://github.com/liangxxiaoyang-commits/cangshu-plan-app/actions/runs/49092540128)
-
-此包对应 `b92f290`，SHA-256 为 `6650fa833341faa1b325456aca031962c3b5af44339cd53c5dd834e059d961b9`。GitHub 产物有保存期限，过期后请重新打包并核对新构建的摘要。
-
-1. 登录 GitHub，打开[本分支的构建记录](https://github.com/liangxxiaoyang-commits/cangshu-plan-app/actions/workflows/build-apk.yml?query=branch%3Acodex%2Fandroid-preview)。确认分支为 **codex/android-preview**。这版的 `package.json` 和 `android/` 都在仓库根目录。
+1. 登录 GitHub，打开[main 分支的构建记录](https://github.com/liangxxiaoyang-commits/cangshu-plan-app/actions/workflows/build-apk.yml?query=branch%3Amain)。确认分支为 **main**，并核对构建对应的提交。这版的 `package.json` 和 `android/` 都在仓库根目录。
 2. 选择最近一次绿色成功的运行，在页面下方 **Artifacts** 下载 **hamster-plan-debug.apk**。如果收到 ZIP，先解压，再把 APK 传到手机。[下载说明](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts)
 3. 在手机文件管理器中打开 APK，按系统提示安装。只安装来源可信的包。在下载目录的 PowerShell 中执行 `Get-FileHash .\hamster-plan-debug.apk -Algorithm SHA256`，可与该次构建摘要的 SHA-256 比对。
 
-**需要重新打包时**，进入仓库的 **Actions**，选择与 `build-apk.yml` 对应的工作流，点击 **Run workflow**，选择 **codex/android-preview**，再点 **Run workflow**。手动运行需要写权限。使用自己的仓库时，保留隐藏目录 `.github/`，将本分支内容推到自己的 `main` 也会触发构建。[手动运行说明](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/manually-running-a-workflow)
+**需要重新打包时**，进入仓库的 **Actions**，选择与 `build-apk.yml` 对应的工作流，点击 **Run workflow**，选择 **main**，再点 **Run workflow**。手动运行需要写权限。使用自己的仓库时，保留隐藏目录 `.github/`，将本分支内容推到自己的 `main` 也会触发构建。[手动运行说明](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-workflow-runs/manually-running-a-workflow)
 
 云端会运行测试和金融覆盖率检查，构建前端、同步 Capacitor，打包并校验 APK 签名、文件完整性和首页资源。无需安装 Android Studio，也无需向 GitHub 提供个人 API 密钥或网盘密码。
 
