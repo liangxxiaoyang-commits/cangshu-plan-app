@@ -5,6 +5,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { HashRouter } from 'react-router-dom'
 import { db } from '@/lib/db/schema'
+import { localDate } from '@/lib/db/months'
 import { getOrCreateRecommendation } from '@/lib/db/recommendations'
 import { App } from './App'
 // 将 Recharts 冷启动编译放在测试计时之外，仍渲染真实图表。
@@ -52,6 +53,24 @@ it('离线录入外币，手动调整汇率，保存后总览展示真实快照�
   await screen.findByDisplayValue('100.01')
   expect(fetch).toHaveBeenCalledTimes(1)
 }, 12000)
+
+it('编辑已有快照时刷新失败，保留该快照的汇率和折算市值', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')))
+  const stamp = new Date().toISOString()
+  await db.monthlySnapshots.add({
+    id:'fx', monthKey:localDate().slice(0,7), recordedAt:stamp, newContributionFen:0,
+    fxRates:{ CNY:10000, USD:71000, HKD:9200 }, fxAsof:stamp, fxSource:'MANUAL', totalValueFen:71000,
+    items:[{id:'usd', name:'美元', categoryKey:'cash', currency:'USD', originalAmountFen:10000, amountCNYFen:71000}],
+  })
+  location.hash = '#/record'
+  start()
+  fireEvent.click(await screen.findByText('刷新中行牌价'))
+  await screen.findByText(/未取得有效牌价/)
+  expect(screen.getByLabelText('1 美元折合（元）')).toHaveProperty('value','7.1000')
+  fireEvent.click(screen.getByText('保存快照并生成清单'))
+  await screen.findByText(/总资产/, {selector:'h1'})
+  expect(await db.monthlySnapshots.get('fx')).toMatchObject({totalValueFen:71000,fxAsof:stamp,fxSource:'MANUAL'})
+})
 
 it('切换五个标签，防窥跨页面及重启生效，保留百分比', async () => {
   await db.policyVersions.toCollection().modify({ reason: '预算 5,000 元' })

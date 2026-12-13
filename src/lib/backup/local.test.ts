@@ -3,7 +3,7 @@ import { it,expect } from 'vitest'
 import { HamsterPlanDB } from '../db/schema'
 import { exportBackup, previewBackup, restoreBackup } from './local'
 
-it('预览只读，支持 BOM，拒绝不存在的建议、重复月份和错误汇率折算',async()=>{
+it('预览只读，支持 BOM，拒绝不存在的建议、重复月份、负计划投入和错误汇率折算',async()=>{
   const db = new HamsterPlanDB(crypto.randomUUID())
   try {
     await db.monthlySnapshots.add({id:'a',monthKey:'2026-01',recordedAt:'2026-01-01T00:00:00Z',
@@ -16,6 +16,7 @@ it('预览只读，支持 BOM，拒绝不存在的建议、重复月份和错误
     const data = JSON.parse(json)
     const first = data.monthlySnapshots[0]
     for(const rows of [[{...first,recommendationId:'unknown'}],[first,{...first,id:'b'}],
+      [{...first,newContributionFen:-1}],
       [{...first,fxRates:{...first.fxRates,USD:30000}}]]){
       const bad=JSON.stringify({...data,monthlySnapshots:rows})
       expect(()=>previewBackup(bad)).toThrow()

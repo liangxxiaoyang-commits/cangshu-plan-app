@@ -70,7 +70,12 @@ function Editor({data, settings, hidden}: {data:Initial; settings:UserSettings; 
     setFxError('')
     try {
       const next = manual ? await manualFx(db,String(manual.get('USD')),String(manual.get('HKD'))) : await refreshFx(db)
-      if (!next.warning) setRatesEdited(false)
+      if (next.warning) {
+        // 编辑已有快照时，缓存可能与快照不同。刷新失败不能重估原持仓。
+        setFx(current => ({ ...current, warning: next.warning }))
+        return
+      }
+      setRatesEdited(false)
       setFx(next)
     } catch { setFxError('未更新。请输入正数，最多四位小数。') }
     finally { setRefreshing(false) }

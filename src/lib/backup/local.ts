@@ -24,7 +24,7 @@ const policy = z.strictObject({
 const snapshot = z.strictObject({
   recommendationId: id.optional(), netFlowFen: z.int().optional(),
   fxSource: z.enum(['AUTO', 'MANUAL', 'DEFAULT']).optional(),
-  id, monthKey, recordedAt: date, newContributionFen: z.int(), totalValueFen: fen,
+  id, monthKey, recordedAt: date, newContributionFen: fen, totalValueFen: fen,
   fxRates: fxRatesSchema, fxAsof: asof, note: text.optional(),
   items: z.array(z.strictObject({
     id, categoryKey, name: id, platform: text.optional(), currency: z.enum(['CNY', 'USD', 'HKD']),
