@@ -28,6 +28,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+          cache: gradle
+          cache-dependency-path: |
+            android/**/*.gradle
+            android/gradle.properties
+            android/gradle/wrapper/gradle-wrapper.properties
+            package-lock.json
 
       - name: 安装锁定版本的依赖
         run: npm ci
@@ -45,9 +51,16 @@ jobs:
 
       - name: 构建调试版 APK
         working-directory: android
+        shell: bash
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon :app:assembleDebug
+          log="$RUNNER_TEMP/gradle-build.log"
+          if ! ./gradlew --no-daemon --max-workers=2 :app:assembleDebug 2>&1 | tee "$log"; then
+            grep -q 'repo\.maven\.apache\.org/.*status code 429' "$log" || exit 1
+            echo "::warning::Maven Central 限流，等待 30 秒后使用 Google Cloud 镜像重试一次"
+            sleep 30
+            ./gradlew --no-daemon --max-workers=2 --init-script ci-mirror.gradle :app:assembleDebug
+          fi
           cp app/build/outputs/apk/debug/app-debug.apk hamster-plan-debug.apk
           test -s hamster-plan-debug.apk
           signer=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)

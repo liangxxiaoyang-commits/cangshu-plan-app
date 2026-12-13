@@ -1,0 +1,10 @@
+// 仅在 CI 遇到 429 后启用。覆盖根工程及 Capacitor 插件的依赖与构建脚本依赖。
+gradle.beforeProject { project ->
+    [project.buildscript.repositories, project.repositories].each { repos ->
+        repos.withType(org.gradle.api.artifacts.repositories.MavenArtifactRepository).all { repo ->
+            if (repo.url?.host == 'repo.maven.apache.org') {
+                repo.setUrl('https://maven-central.storage-download.googleapis.com/maven2/')
+            }
+        }
+    }
+}

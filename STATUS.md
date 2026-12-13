@@ -9,6 +9,7 @@
 - **核心验证命令**: `npm run typecheck && npm run test`
 
 ## 变更日志
+- 2026-12-13 T5.3 [main 首次打包](https://github.com/liangxxiaoyang-commits/cangshu-plan-app/actions/runs/49097237261)下载 Maven Central 依赖时收到 HTTP 429。启用 Gradle 缓存并限制为两个工作线程。仅检测到该站 429 时等待 30 秒，使用 [Google Cloud 镜像](https://docs.cloud.google.com/docs/buildpacks/java)重试一次。保留原生 Google 仓库和本地构建设置。用原日志模拟限流后成功、重试失败，另验证正常成功及其他错误不重试。类型检查、167 项测试、金融覆盖率及前端构建通过。
 - 2026-12-13 T5.3 换用仓鼠抱金币图标，覆盖安卓五档密度的普通、圆形及自适应前景、横竖屏启动图和浏览器图标。更新 README 指向 main。167 项测试、类型检查、金融覆盖率、生产构建和 Android 资源同步通过。按用户要求以当前安卓项目直接覆盖旧 main，不合并另一项目的历史。
 - 2026-12-13 T5.3 用户确认已完成预览版真机验收，未提供设备型号及逐项结果。复查九组验收用例，补充回归测试并修复两处问题。编辑快照刷新汇率失败时沿用快照原值，避免离线回退改变折算金额。备份预览和恢复拒绝负数计划投入，实际净流出仍可为负数。本次修复仅经自动化验证。
 - 2026-12-13 T5.3 已推送 codex/android-preview，提交 `b92f290` 的 [GitHub Actions 构建](https://github.com/liangxxiaoyang-commits/cangshu-plan-app/actions/runs/49092540128)通过。调试包 `hamster-plan-debug.apk` 已下载到项目根目录，不纳入版本控制。大小 4,622,074 字节，SHA-256 为 `6650fa833341faa1b325456aca031962c3b5af44339cd53c5dd834e059d961b9`。本地哈希与 GitHub 产物一致，核对包名、页面资源、文件系统、分享和本地通知插件。未检测到可用安卓真机，未安装或实测。
