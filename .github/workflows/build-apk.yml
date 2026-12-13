@@ -1,0 +1,65 @@
+name: 构建仓鼠计划 Android APK
+
+on:
+  push:
+    branches: [main, codex/android-preview]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CAPACITOR_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22.x'
+          cache: npm
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: 安装锁定版本的依赖
+        run: npm ci
+
+      - name: 运行单元测试
+        run: |
+          npm run test
+          npm run test:finance
+
+      - name: 类型检查并构建前端
+        run: npm run build
+
+      - name: 同步 Android 资源及插件
+        run: npx --no-install cap sync android
+
+      - name: 构建调试版 APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk hamster-plan-debug.apk
+          test -s hamster-plan-debug.apk
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n 1)
+          "$signer" verify --verbose hamster-plan-debug.apk
+          unzip -tq hamster-plan-debug.apk
+          unzip -p hamster-plan-debug.apk assets/public/index.html | cmp - ../dist/index.html
+          echo '### APK SHA-256' >> "$GITHUB_STEP_SUMMARY"
+          sha256sum hamster-plan-debug.apk | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: 上传可直接下载的 APK
+        uses: actions/upload-artifact@v7
+        with:
+          path: android/hamster-plan-debug.apk
+          archive: false
+          if-no-files-found: error

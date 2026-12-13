@@ -1,0 +1,45 @@
+.settings-heading, .fields h2, .history summary, .device-note {
+  display: flex; align-items: center; gap: 8px;
+}
+.settings-heading a { margin: -4px -2px -4px -10px; padding: 10px; }
+.settings-heading h1 { font-size: 21px; font-weight: 750; }
+.settings-heading .backup-link { margin-left:auto; color:#87491b; font-size:14px; font-weight:600; }
+.segments {
+  display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px;
+  background: #ede9df; border-radius: 15px;
+}
+.segments button { min-height: 44px; color: #786955; font-size: clamp(12px,3.6vw,14px); font-weight: 600; }
+.segments button[aria-pressed=true] { border-radius: 12px; background: white; color: #533512; box-shadow: 0 1px 5px #55421318; }
+.fields { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); font-size: 14px; }
+.fields h2, .history h2 { font-size: 17px; font-weight: 700; }
+.fields h2 svg { color: #a3631a; }
+.field-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 12px; }
+.fields label { font-size: 13px; font-weight: 550; color: #625441; }
+.fields :is(input, textarea, select) {
+  display: block; width: 100%; min-width: 0; margin-top: 6px;
+  font-size: 16px; font-weight: 500; background: #fdfcf9;
+  border: 1px solid #e1dace; border-radius: 12px; color: #382b1e;
+  padding: 10px 11px; min-height: 45px;
+}
+.fields label i { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 3px; }
+.fields textarea { resize: vertical; }
+.fields .hint { margin: 0; }
+.fields .primary-action { min-height: 48px; font-size: 15px; }
+.preview { padding: 14px; border-radius: 15px; background: #fff4da; color: #6c450f; font-size: 13px; }
+.preview p { margin: 5px 0 11px; font-size: 12px; }
+.preview > div { display: flex; justify-content: space-around; align-items: center; text-align: center; }
+.preview b { display: block; font-size: 19px; font-variant-numeric: tabular-nums; }
+.history details, .insurance-item { border-top: 1px solid #eee8df; overflow-wrap: anywhere; }
+.history details { margin-top: 10px; font-size: 14px; }
+.history summary { min-height: 44px; justify-content: space-between; list-style: none; }
+.history details[open] svg { transform: rotate(180deg); }
+.history p, .insurance-item p { color: #746554; font-size: 13px; line-height: 1.75; }
+.insurance-item { padding-top: 14px; }
+.insurance-item span { flex-shrink: 0; }
+.insurance-item .text-button { margin-right: 20px; }
+.device-note { justify-content: center; color: var(--muted-text); font-size: 12px; }
+@media (max-width: 355px) {
+  .settings .panel { padding: 14px; }
+  .fields label { font-size: 12px; }
+  .field-pair { gap: 13px 8px; }
+}

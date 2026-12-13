@@ -1,0 +1,50 @@
+.tools-page { grid-template-columns: minmax(0,1fr); }
+.tools-page h1 { font-weight: 750; font-size: 22px; }
+.tools-page .segments, .term-buttons { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.tools-page .section-head h2 { font-size: 18px; }
+.tools-page .section-head button {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  color: #764518; font-size: 14px; font-weight: 600; border-radius: 13px;
+  padding: 0 12px; min-height: 44px;
+}
+.refresh-quotes { background: #ffe5ac; }
+.quote-list .hint, .quote-feedback, .stress-tool .hint { color: #706252; line-height: 1.6; font-size: 13px; margin: 8px 0; }
+.quote-feedback { background: #fff3d9; padding: 9px 12px; border-radius: 12px; }
+.quote-item { border-top: 1px solid #f1ebe3; padding: 14px 0 5px; }
+.quote-item:first-of-type { margin-top: 15px; }
+.quote-item:last-of-type { border-bottom: 1px solid #f1ebe3; margin-bottom: 14px; }
+.quote-top, .limit-row, .drop-control > div { display: flex; align-items: center; justify-content: space-between; gap: 5px; flex-wrap: wrap; }
+.quote-item h3 { font-size: 15px; font-weight: 680; }
+.quote-top strong { white-space: nowrap; font-size: 13px; color: #76583a; font-variant-numeric: tabular-nums; }
+.quote-top strong[data-state=high] { color: #a0301b; background: #ffede8; padding: 3px 7px; border-radius: 7px; }
+.quote-top strong:is([data-state=empty],[data-state=stale]) { color: #786e63; font-weight: 500; }
+.quote-time, .limit-row small { display: block; color: #7a6c5e; font-size: 12px; margin: 4px 0; }
+.quote-time span { color: #94500f; }
+.limit-row { font-size: 13px; color: #645444; overflow-wrap: anywhere; }
+.limit-row button { min-width: 48px; min-height: 44px; }
+.limit-form { gap: 8px; margin: 10px 0 8px; }
+.limit-form .hint { margin: 0; }
+.scenario-result {
+  background: #fff0cf; color: #6a4316; padding: 16px; border-radius: 16px;
+  font-size: 14px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.scenario-result strong { display: block; font-size: 28px; font-weight: 730; padding: 3px 0; }
+.scenario-result p { font-size: 13px; line-height: 1.65; }
+.stress-tool .scenario-result { margin-top: 15px; }
+.risk-line { font-size: 13px; font-weight: 600; color: #326953; margin: 12px 0 17px; }
+.risk-line[data-over=true] { color: #a0301b; }
+.drop-control { font-size: 14px; font-weight: 600; margin-top: 6px; }
+.drop-control strong { font-weight: 600; color: #784819; }
+.drop-control input { width: 100%; height: 40px; accent-color: #a55b1e; cursor: pointer; margin: 0; }
+.term-buttons { gap: 7px; }
+.term-buttons button { color: #6e6051; border: 1px solid #e7dfd3; min-height: 44px; border-radius: 12px; }
+.term-buttons button[aria-pressed=true] { background: #fff3d6; color: #6e3c0f; border-color: #edb755; font-weight: 650; }
+.installment-tool table { width: 100%; table-layout: fixed; font-size: 13px; font-variant-numeric: tabular-nums; }
+.installment-tool :is(td,th) { text-align: right; padding: 9px 2px; overflow-wrap: anywhere; border-bottom: 1px solid #eee8df; }
+.installment-tool :is(td,th):first-child { width: 64px; text-align: left; }
+.installment-tool th { color: #6f604f; font-weight: 550; position: sticky; top: calc(70px + env(safe-area-inset-top)); background: #fff; }
+@media(max-width:355px) {
+  .tools-page .panel { padding: 14px; }
+  .quote-item h3 { font-size: 14px; }
+  .installment-tool table { font-size: 12px; }
+}

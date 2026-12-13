@@ -1,0 +1,13 @@
+.backup-page { grid-template-columns:minmax(0,1fr); overflow-wrap:anywhere; }
+.backup-page .hint { line-height:1.7; }
+.backup-outline, .replace-data { min-height:48px; display:flex; align-items:center; justify-content:center; gap:8px; border-radius:14px; font-weight:650; }
+.backup-outline { border:1px solid #dfd3bf; color:#714216; }
+.replace-data { background:#a63221; color:white; }
+.backup-danger, .backup-status { padding:14px; border-radius:14px; background:#fff0ea; color:#963221; font-size:14px; line-height:1.65; }
+.backup-status { background:#e6f3eb; color:#275840; }
+.backup-cloud summary { display:flex; align-items:center; gap:8px; font-size:16px; font-weight:650; }
+.backup-cloud summary:after { content:'＋'; margin-left:auto; }
+.backup-cloud[open] summary:after { content:'−'; }
+.backup-cloud summary svg { color:#965516; }
+.backup-cloud > div { margin-top:16px; }
+.backup-cloud fieldset { min-width:0; }

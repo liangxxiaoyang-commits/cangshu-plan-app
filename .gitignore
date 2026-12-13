@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+*.log
+*.tsbuildinfo
+.env*
+!.env.example
+*.local
+*.keystore
+*.jks
+.idea/
+.DS_Store
+hamster-plan-backup-*.json
+hamster-plan-latest.json
+hamster-plan-specs.zip
+*.apk
+*.ics

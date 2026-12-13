@@ -1,0 +1,16 @@
+.record-page { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; }
+.record-page h1 { font-size: 22px; font-weight: 750; }
+.record-page .fields { gap: 12px; }
+.record-page .copy-last { display: flex; align-items: center; justify-content: center; gap: 5px; color: #895018; font-weight: 600; min-height: 40px; font-size: 13px; }
+.record-page button:disabled { opacity: .55; }
+.record-page [role=alert] { color: #a2331a; font-size: 13px; }
+.holding { border-top: 1px solid #eee8df; padding-top: 5px; }
+.holding summary { cursor: pointer; list-style: none; padding: 9px 0; font-weight: 600; overflow-wrap: anywhere; }
+.holding summary i { display: inline-block; height: 9px; width: 9px; border-radius: 3px; margin-right: 7px; }
+.holding details[open] { display: grid; gap: 9px; margin-bottom: 8px; }
+.holding .holding-value { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; }
+.holding .holding-value :is(select,input) { margin-top: 0; }
+.holding .holding-value input { text-align: right; font-variant-numeric: tabular-nums; }
+.holding .hint { text-align: right; padding-top: 5px; }
+.record-total { background: #fff3d6; padding: 13px; border-radius: 14px; color: #6c450f; flex-wrap: wrap; }
+.record-total strong { font-size: 18px; overflow-wrap: anywhere; }
